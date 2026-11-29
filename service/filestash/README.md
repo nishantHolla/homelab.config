@@ -16,13 +16,18 @@ mkdir -p ~/Data/apps/filestash/state
 
 - Visit `http://<homelab-ip>:<FILESTASH_PORT>/admin` and set the admin password
 
-- Enable the local storage backend
-  - In the admin console, go to Storage
-  - Enable `local` and disable every other backend you don't want
-  - Under Authentication, pick how users log in (for example `passthrough` or `htpasswd`) and
-    map it to the `local` backend with the path `/srv/sync`
+- On the admin home page, apply the `Local files - just for me` preset
+  - This logs in with the admin password and uses the `local` backend
 
-- Visit `http://<homelab-ip>:<FILESTASH_PORT>` and log in to browse the synced directories
+- Restrict Filestash to the sync directory
+  - The preset sets no path, so by default the whole container filesystem is browsable,
+    including Filestash's own config in `/app/data/state`
+  - Go to `/admin/storage`, and in the attribute mapping for `local` add `"path": "/srv/sync/"`,
+    so the params look like
+    `{"local":{"type":"local","password":"{{ .password }}","path":"/srv/sync/"}}`
+
+- Visit `http://<homelab-ip>:<FILESTASH_PORT>/login` and log in with the admin password to browse
+  the synced directories
 
 ## Notes
 

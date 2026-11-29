@@ -26,13 +26,6 @@ services:
 
     restart: unless-stopped
 
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fkLsS -m 2 http://127.0.0.1:8384/rest/noauth/health | grep -q OK"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 1m
-
     logging:
       driver: "json-file"
       options:
