@@ -113,7 +113,7 @@ def stop_service(service_name: str) -> Result[None, str]:
 
 
 def stop_all_services() -> Result[None, str]:
-    for service in utils.docker_handler.get_stopped_services():
+    for service in utils.docker_handler.get_running_services():
         utils.io.info(f"Stopping service {service}")
         result = stop_service(service)
         match result:
