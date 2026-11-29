@@ -105,15 +105,25 @@ def stop_service(service_name: str) -> Result[None, str]:
     if not service_compose_file.is_file():
         return Err(f"Service compose file for {service_name} is not found")
 
+    result = _load_secrets(service_name)
+    match result:
+        case Err(e):
+            return Err(f"Failed to load secrets. Error: {e}")
+
+    env = result.unwrap()
+
     utils.runner.run(
-        f"docker compose -f {service_compose_file} down", capture=False, critical=True
+        f"docker compose -f {service_compose_file} down",
+        capture=False,
+        critical=True,
+        env=env,
     )
 
     return Ok(None)
 
 
 def stop_all_services() -> Result[None, str]:
-    for service in utils.docker_handler.get_running_services():
+    for service in utils.docker_handler.get_stopped_services():
         utils.io.info(f"Stopping service {service}")
         result = stop_service(service)
         match result:
