@@ -3,3 +3,53 @@
 if [ -f $HOME/.profile ]; then
 	source $HOME/.profile
 fi
+
+
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt HIST_IGNORE_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt SHARE_HISTORY
+setopt AUTO_CD
+setopt INTERACTIVE_COMMENTS
+
+# Completion
+autoload -Uz compinit
+compinit
+
+# Colors
+autoload -Uz colors
+colors
+
+# Prompt
+setopt PROMPT_SUBST
+
+PROMPT='
+%F{cyan}%n%f@%F{white}%m%f
+%F{blue}%~%f %(?.%F{green}>.%F{red}>)%f '
+
+# Right prompt: exit status (only on failure)
+RPROMPT='%(?..%F{red}exit %?%f)'
+
+# Useful aliases
+alias ll='ls -lah'
+alias la='ls -A'
+alias l='ls -lh'
+alias c='clear'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# Navigation
+setopt AUTO_PUSHD
+setopt PUSHD_IGNORE_DUPS
+setopt PUSHD_SILENT
+
+# Editor
+export EDITOR=nvim
+export VISUAL=nvim
+
+# Default pager
+export PAGER=less
