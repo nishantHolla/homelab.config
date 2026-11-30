@@ -2,5 +2,6 @@
 	"bash/bashrc": "~/.bashrc",
 	"zsh/zshrc": "~/.zshrc",
 	"profile": "~/.profile",
-	"tmux/tmux.conf": "~/.tmux.conf"
+	"tmux/tmux.conf": "~/.tmux.conf",
+	"tmux/status.sh": "~/tmux/status.sh"
 }
