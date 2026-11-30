@@ -1,5 +1,6 @@
 {
 	"bash/bashrc": "~/.bashrc",
 	"zsh/zshrc": "~/.zshrc",
-	"profile": "~/.profile"
+	"profile": "~/.profile",
+	"tmux/tmux.conf": "~/.tmux.conf"
 }
