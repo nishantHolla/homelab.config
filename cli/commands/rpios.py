@@ -52,6 +52,7 @@ def _link_config(force=False) -> Result[None, str]:
                 utils.io.warning(f"{DEST} already exists. Skipping linking")
                 continue
 
+        DEST.parent.mkdir(parents=True, exist_ok=True)
         DEST.symlink_to(SRC)
         utils.io.info(f"Linking {DEST} to {SRC}")
 
