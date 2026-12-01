@@ -1,10 +1,11 @@
 import os
+import sys
 from pathlib import Path
-from typing import List
 
 import typer
-import utils
 import yaml
+
+import utils
 from config import values as v
 from utils import completion
 from utils.result import Err, Ok, Result
@@ -135,7 +136,7 @@ def stop_all_services() -> Result[None, str]:
 
 def print_service_status() -> Result[None, str]:
     services = utils.docker_handler.get_service_info()
-    table: List[List[str]] = [["Servie", "Status"]]
+    table: list[list[str]] = [["Servie", "Status"]]
 
     for service in services:
         row = [service["name"], service["status"]]
@@ -167,10 +168,18 @@ def attach_to_service_logs(service_name: str) -> Result[None, str]:
             f"Service compose file for {service_name} not found at {service_compose_file}"
         )
 
+    result = _load_secrets(service_name)
+    match result:
+        case Err(e):
+            return Err(f"Failed to load secrets. Error: {e}")
+
+    env = result.unwrap()
+
     utils.runner.run(
         f"docker compose -f {service_compose_file} logs -f",
         capture=False,
         critical=False,
+        env=env,
     )
 
     return Ok(None)
@@ -189,7 +198,7 @@ def up(
         confirm = utils.io.get_confirmation("Do you want to start all services?")
 
         if not confirm:
-            exit(0)
+            sys.exit(0)
         else:
             result = start_all_services()
 
@@ -199,9 +208,9 @@ def up(
     match result:
         case Err(e):
             utils.io.error(e)
-            exit(1)
+            sys.exit(1)
 
-    exit(0)
+    sys.exit(0)
 
 
 @app.command(help=v.SERVICE_TYPER_HELP["down"])
@@ -214,7 +223,7 @@ def down(
         confirm = utils.io.get_confirmation("Do you want to stop all services?")
 
         if not confirm:
-            exit(0)
+            sys.exit(0)
         else:
             result = stop_all_services()
 
@@ -224,9 +233,9 @@ def down(
     match result:
         case Err(e):
             utils.io.error(e)
-            exit(1)
+            sys.exit(1)
 
-    exit(0)
+    sys.exit(0)
 
 
 def down_all():
@@ -247,6 +256,6 @@ def logs(
     match result:
         case Err(e):
             utils.io.error(e)
-            exit(1)
+            sys.exit(1)
 
-    exit(0)
+    sys.exit(0)
