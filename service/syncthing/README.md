@@ -18,6 +18,8 @@ rsync -avP \
 
 - Run `homelab service up syncthing`
 
+- Change ownership of `${HOMELAB_DATA_DIR}/apps/syncthing` to regular user
+
 - Visit `http://<homelab-ip>:<SYNCTHING_PORT>` and set a GUI username and password
   (Settings > GUI)
 
