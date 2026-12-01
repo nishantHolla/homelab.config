@@ -1,0 +1,26 @@
+name: homearr
+
+services:
+  homearr:
+    image: ghcr.io/homarr-labs/homarr:latest
+
+    container_name: homearr
+
+    ports:
+      - ${HOMEARR_PORT}:7575
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${HOMELAB_DATA_DIR}/apps/homearr/appdata:/appdata
+
+    environment:
+      TZ: ${TZ}
+      SECRET_ENCRYPTION_KEY: ${HOMEARR_SECRET_ENCRYPTION_KEY}
+
+    restart: unless-stopped
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

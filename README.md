@@ -12,6 +12,7 @@ The goal of this homelab is to run core services locally with proper DNS, revers
 | [Nginx Proxy Manager](./service/nginx_proxy_manager/) | Reverse proxy with web-based management UI           | `81`             | proxy.homelab      |
 | [Uptime Kuma](./service/uptime_kuma/)                 | A self-hosted monitoring tool                        | `8000`           | uptime.homelab     |
 | [Vaultwarden](./service/vaultwarden/)                 | Password manager                                     | `8020`           | password.homelab   |
+| [Homearr](./service/homearr/)                         | Dashboard                                            | `8040`           | home.homelab       |
 
 ### Storage and Cloud (8200 to 8400)
 
