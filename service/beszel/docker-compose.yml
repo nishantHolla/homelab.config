@@ -41,3 +41,5 @@ services:
       HUB_URL: http://beszel:8090
       TOKEN: ${BESZEL_TOKEN}
       KEY: ${BESZEL_KEY}
+
+    restart: unless-stopped
