@@ -6,8 +6,6 @@ services:
 
     container_name: jellyfin
 
-    user: "${HOMELAB_UID}:${HOMELAB_GID}"
-
     ports:
       - ${JELLYFIN_TCP_PORT}:8096/tcp
       - ${JELLYFIN_UDP_PORT}:7359/udp

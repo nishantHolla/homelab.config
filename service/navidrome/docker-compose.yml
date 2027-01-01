@@ -6,8 +6,6 @@ services:
 
     container_name: navidrome
 
-    user: "${HOMELAB_UID}:${HOMELAB_GID}"
-
     ports:
       - ${NAVIDROME_PORT}:4533
 
